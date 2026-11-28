@@ -19,6 +19,7 @@ import {
   PADLET_SHARE_URL,
   parseVideoUrl,
 } from '../utils/storyLogic';
+import { PadletPublishCard } from './PadletPublishCard';
 import { Station4TransmediaSlideDeck } from './Station4TransmediaSlideDeck';
 
 interface StationModalProps {
@@ -352,18 +353,16 @@ export const StationModal: React.FC<StationModalProps> = ({
               </div>
 
               <p className="text-[11px] text-[#6d4f2a] dark:text-amber-200/80">
-                Si tu navegador o red educativa bloquea la vista incrustada de Padlet por políticas de seguridad, utiliza el botón{' '}
-                <a
-                  href={PADLET_SHARE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold underline hover:text-[#2e5d3a]"
-                >
-                  ABRIR PADLET
-                </a>{' '}
-                para ver y publicar directamente en una pestaña nueva.
+                Si tu navegador o red educativa bloquea la vista incrustada de Padlet por políticas de seguridad, utiliza el botón de publicación inferior para abrir el muro en una pestaña nueva.
               </p>
             </section>
+
+            {/* Botón grande y destacado de publicación en Padlet al final de la Estación 5 */}
+            <PadletPublishCard
+              buttonLabel="COMPARTIR MI REFLEXIÓN EN PADLET"
+              guidanceText="Cuando hayas terminado tu reflexión, compártela en el muro colectivo para construir una conversación con las ideas y experiencias de los demás."
+              testId="btn-padlet-reflection"
+            />
           </div>
         )}
 

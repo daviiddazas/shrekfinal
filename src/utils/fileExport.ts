@@ -276,6 +276,30 @@ export async function downloadMasterPromptTxt(
   });
 }
 
+export async function downloadRadioPromptTxt(
+  promptText: string,
+): Promise<VerifiedDownloadResult> {
+  const cleanPrompt = promptText.trim();
+  const blob = buildMasterPromptTxtBlob(cleanPrompt);
+  return triggerVerifiedDownload({
+    blob,
+    fileName: 'prompt_cuna_radial.txt',
+    expectedKind: 'txt',
+  });
+}
+
+export async function downloadPosterPromptTxt(
+  promptText: string,
+): Promise<VerifiedDownloadResult> {
+  const cleanPrompt = promptText.trim();
+  const blob = buildMasterPromptTxtBlob(cleanPrompt);
+  return triggerVerifiedDownload({
+    blob,
+    fileName: 'prompt_cartel_publicitario.txt',
+    expectedKind: 'txt',
+  });
+}
+
 export function dataUrlToBlob(dataUrl: string): Blob {
   const parts = dataUrl.split(',');
   if (parts.length < 2 || !parts[1]) {

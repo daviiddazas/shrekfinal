@@ -256,17 +256,58 @@ export type PosterLayoutStyle = 'hero_top' | 'split_columns' | 'editorial_badge'
 
 export type PosterTypographyStyle = 'classic_serif' | 'bold_display' | 'editorial_clean';
 
+export type PromptActivityType = 'radio' | 'poster';
+
+export type TargetAudienceId =
+  | 'ninos'
+  | 'jovenes'
+  | 'comunidad_educativa'
+  | 'publico_general';
+
+export type RadioStyleId =
+  | 'reflexivo'
+  | 'emotivo'
+  | 'humoristico'
+  | 'dramatico'
+  | 'persuasivo'
+  | 'narrativo'
+  | 'comunitario';
+
+export type PosterVisualStyleId =
+  | 'cinematografico'
+  | 'fantastico'
+  | 'editorial'
+  | 'minimalista'
+  | 'ilustracion_artistica'
+  | 'publicidad_social'
+  | 'conceptual_simbolico'
+  | 'collage_artistico';
+
+export type PosterToneId =
+  | 'reflexivo'
+  | 'emotivo'
+  | 'critico'
+  | 'esperanzador'
+  | 'provocador'
+  | 'inspirador';
+
 export interface TransmediaRadioArtifact {
   groupId?: string;
   campaignName?: string;
   communicativeGoal?: string;
   stereotype: StereotypeType;
+  specificTheme?: string;
   characters: CharacterId[];
   studentIdeas?: string;
+  criticalStance?: string;
+  targetAudienceId?: TargetAudienceId;
+  radioStyleId?: RadioStyleId;
   narrativeStyle?: NarrativeStyleType;
   title: string;
   introNarration?: string;
   fullScriptText?: string;
+  masterPrompt?: string;
+  combinationCode?: string;
   sfxCues?: string[];
   musicSuggestion?: string;
   montageNotes?: string;
@@ -278,7 +319,7 @@ export interface TransmediaRadioArtifact {
   lines: RadioScriptLine[];
   audioDataUrl?: string;
   wavAvailable?: boolean;
-  source?: 'gemini';
+  source?: 'gemini' | 'prompt_bank';
 }
 
 export interface PosterCreativeAnalysis {
@@ -292,10 +333,16 @@ export interface TransmediaPosterArtifact {
   groupId?: string;
   campaignName?: string;
   stereotype: StereotypeType;
+  specificTheme?: string;
   characters: CharacterId[];
   studentIdeas?: string;
+  criticalStance?: string;
   communicativePurpose?: string;
   targetAudience?: string;
+  targetAudienceId?: TargetAudienceId;
+  visualStyleId?: PosterVisualStyleId;
+  toneId?: PosterToneId;
+  combinationCode?: string;
   headline: string;
   subtitle?: string;
   slogan: string;
@@ -322,5 +369,5 @@ export interface TransmediaPosterArtifact {
   backgroundImageUrl?: string;
   aspectMode?: 'banner' | 'cartel';
   pngDataUrl?: string;
-  source?: 'gemini';
+  source?: 'gemini' | 'prompt_bank';
 }
